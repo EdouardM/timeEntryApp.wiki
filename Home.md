@@ -14,13 +14,10 @@ Both equipment use time and labour time are tracked.
 
 * Login to application and browse
 
-* Record Time Sheets for Production Lines (One mode of entry)
-
-Records concern Machine & Labour Time, mostly with some Event with no labour
-Users create records of time spent and store them in the app database, with detailed information including:
-    * Productive time recorded against Work Order
-    * Unproductive time recorded against Events
-    * Record Detailed information about specific Events to feed a DB
+* Record Time Sheets for Production Lines (One mode of entry): Records concern Machine & Labour Time, mostly with some Event with no labour. Users create records of time spent and store them in the app database, with detailed information including:
+* Productive time recorded against Work Order
+* Unproductive time recorded against Events
+* Record Detailed information about specific Events to feed a DB
 
 * Record Time Sheets for Individual people (Other mode of entry)
 Records concern Labour Time Only covering:
