@@ -18,15 +18,15 @@ Both equipment use time and labour time are tracked.
 
 Records concern Machine & Labour Time, mostly with some Event with no labour
 Users create records of time spent and store them in the app database, with detailed information including: 
-* Productive time recorded against Work Order
-* Unproductive time recorded against Events
-* Record Detailed information about specific Events to feed a DB
+    * Productive time recorded against Work Order
+    * Unproductive time recorded against Events
+    * Record Detailed information about specific Events to feed a DB
 
 * Record Time Sheets for Individual people (Other mode of entry)
 Records concern Labour Time Only covering:
-* Productive time recorded against Work Order
-* Unproductive time recorded against Events 
-(Some events are affected to ShopFloor instead of WorkCenter)
+    * Productive time recorded against Work Order
+    * Unproductive time recorded against Events 
+    (Some events are affected to ShopFloor instead of WorkCenter)
 
 * Modify already existing record of time
 * Some authorized use can validate time recorded
