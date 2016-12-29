@@ -12,6 +12,17 @@ Definition of site:
 ```fsharp
 type Site = Site of string
 ```
+Shopfloor carries the site it belongs to: 
+```fsharp
+type ShopFloor = ShopFloor of string
+type ShopFloorInfo =
+{
+Site : Site
+ShopFloor : ShopFloor
+}
+```
+
+
 
 One Work Center carries the following information:
 
