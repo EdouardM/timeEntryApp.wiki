@@ -14,14 +14,25 @@ type Site = Site of string
 ```
 Shopfloor carries the site it belongs to: 
 ```fsharp
+//We define one case Discriminated union to validate data
 type ShopFloor = ShopFloor of string
 type ShopFloorInfo =
 {
-Site : Site
-ShopFloor : ShopFloor
+    Site : Site
+    ShopFloor : ShopFloor
 }
 ```
+Workcenter reference Shopfloor: 
 
+type WorkCenter = WorkCenter of string
+type Hour = Hour of uint32
+type WorkCenterInfo =
+{
+WorkCenter : WorkCenter
+ShopFloorInfo : ShopFloorInfo
+StartHour : Hour
+EndHour : Hour
+}
 
 
 One Work Center carries the following information:
