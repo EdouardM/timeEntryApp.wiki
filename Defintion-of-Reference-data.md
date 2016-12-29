@@ -34,19 +34,37 @@ type WorkCenterInfo =
     WorkCenter : WorkCenter
     ShopFloorInfo : ShopFloorInfo
     StartHour : Hour
-    WorkDay   : Hour
+    EndHour   : Hour
+}
+```
+To handle time declaration we will need a type to compute a duration : 
+```fsharp
+type Duration =
+{
+    StartTime : DateTime
+    EndTime : DateTime
+}
+with
+    //Get a timespan between start and end times
+    member x.Duration = x.EndTime - x.StartTime
+    //Converts a span into a decimal number of hours
+    member x.ToHr =
+        let minutes = (float x.Duration.TotalMinutes)
+        System.Math.Round(minutes / 60., 4)
+```
+Machine are carrying the following information:
+* Machine name
+* ShopFloor where it is located
+
+```fsharp
+type Machine = Machine of string
+type MachineInfo =
+{
+    ShopFloorInfo : ShopFloorInfo
+    Machine : Machine
 }
 ```
 
-One Work Center carries the following information:
-
-    Shop Floor it belongs to
-
-    Code
-
-    First Hour of work (5am)
-
-    Duration of day of work
 
 One Activity carries the following information:
 
