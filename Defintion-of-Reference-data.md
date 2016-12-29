@@ -69,10 +69,6 @@ Activities are defined by site. They can be attributed to ShopFloor instead of W
 
 There can be list of valid Shopfloors / WorkCenters where it is allowed to record one activity. Otherwise it allowed for all Shopfloor / WorkCenter
 ```fsharp
-type SiteAccess       = 
-    | AllSites
-    | SiteList of Site list
-
 type ShopfloorAccess  = 
     | AllShopFloors  
     | ShopfloorList of Shopfloor list
@@ -82,9 +78,8 @@ type WorkCenterAccess =
     | WorkCenterList of WorkCenter list
 
 type RecordLevel = 
-    | Shopfloor of ShopfloorAccess
-    | Shopfloor
-
+    | Shopfloor  of ShopfloorAccess
+    | WorkCenter of WorkCenterAccess
 ```
 
 
