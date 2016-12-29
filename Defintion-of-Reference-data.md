@@ -108,7 +108,7 @@ type Activity =
     RecordLevel     : RecordLevel
     Code            : ActivityCode
     TimeType        : TimeType
-    LinkedActivity  : LinkedActivity
+    ActivityLink    : ActivityLink 
     ExtraInfo       : ExtraInfo
 }
 ```
