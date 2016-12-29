@@ -8,13 +8,14 @@ User should be able to create and maintain static data such as
 
 Site, Shopfloor and Work centers have a hierarchical relationship. 
 
-Definition of site: 
-```fsharp
-type Site = Site of string
-```
-Shopfloor carries the site it belongs to: 
+## Definition of one Site: 
 ```fsharp
 //We define one case Discriminated union to ensure we don't forget validation of data 
+type Site = Site of string
+```
+## Definition of one Shopfloor: 
+Shopfloor carries the site it belongs to: 
+```fsharp
 type ShopFloor = ShopFloor of string
 type ShopFloorInfo =
 {
@@ -22,6 +23,7 @@ type ShopFloorInfo =
     ShopFloor : ShopFloor
 }
 ```
+## Definition of one WorkCenter: 
 Workcenter reference Shopfloor it belongs and it holds the data to define the time span of one work day. 
 ```fsharp
 type WorkCenter = WorkCenter of string
@@ -37,21 +39,7 @@ type WorkCenterInfo =
     EndHour   : Hour
 }
 ```
-To handle time declaration we will need a type to compute a duration : 
-```fsharp
-type Duration =
-{
-    StartTime : DateTime
-    EndTime : DateTime
-}
-with
-    //Get a timespan between start and end times
-    member x.Duration = x.EndTime - x.StartTime
-    //Converts a span into a decimal number of hours
-    member x.ToHr =
-        let minutes = (float x.Duration.TotalMinutes)
-        System.Math.Round(minutes / 60., 4)
-```
+## Definition of one Machine:
 Machine are carrying the following information:
 * Machine name
 * ShopFloor where it is located
@@ -64,10 +52,11 @@ type MachineInfo =
     Machine : Machine
 }
 ```
+## Definition of one Activity:
+Activities are defined by site. 
 
-Activities are defined by site. They can be attributed to ShopFloor instead of WorkCenter. 
+They can be attributed to one ShopFloor or to one WorkCenter. There can be list of valid Shopfloors / WorkCenters where it is allowed to record one activity. Otherwise it is allowed for all.
 
-There can be list of valid Shopfloors / WorkCenters where it is allowed to record one activity. Otherwise it allowed for all Shopfloor / WorkCenter
 ```fsharp
 type ShopfloorAccess  = 
     | AllShopFloors  
@@ -81,6 +70,12 @@ type RecordLevel =
     | Shopfloor  of ShopfloorAccess
     | WorkCenter of WorkCenterAccess
 ```
+Actvities are focused linked to one type of Time : Machine or Labour time. 
+Most activities involve recording of both types of time so there are link between activities. 
+Some activities only allow recording of time of one type in this case they do not link to another activity.
+* Machine Time
+* Labour Time
+
 
 
 One Activity carries the following information:
