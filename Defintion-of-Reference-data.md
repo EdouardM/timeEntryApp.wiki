@@ -14,7 +14,7 @@ type Site = Site of string
 ```
 Shopfloor carries the site it belongs to: 
 ```fsharp
-//We define one case Discriminated union to validate data
+//We define one case Discriminated union to ensure we don't forget validation of data 
 type ShopFloor = ShopFloor of string
 type ShopFloorInfo =
 {
@@ -22,18 +22,21 @@ type ShopFloorInfo =
     ShopFloor : ShopFloor
 }
 ```
-Workcenter reference Shopfloor: 
-
+Workcenter reference Shopfloor it belongs and it holds the data to define the time span of one work day. 
+```fsharp
 type WorkCenter = WorkCenter of string
+
+//Safe type to validate hours
 type Hour = Hour of uint32
+
 type WorkCenterInfo =
 {
-WorkCenter : WorkCenter
-ShopFloorInfo : ShopFloorInfo
-StartHour : Hour
-EndHour : Hour
+    WorkCenter : WorkCenter
+    ShopFloorInfo : ShopFloorInfo
+    StartHour : Hour
+    Duration: Hour
 }
-
+```
 
 One Work Center carries the following information:
 
