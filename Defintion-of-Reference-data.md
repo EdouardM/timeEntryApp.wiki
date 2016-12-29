@@ -26,7 +26,7 @@ Workcenter reference Shopfloor it belongs and it holds the data to define the ti
 ```fsharp
 type WorkCenter = WorkCenter of string
 
-//Safe type to validate hours
+//Safe type to validate hours between 0 and 23:
 type Hour = Hour of uint32
 
 type WorkCenterInfo =
@@ -34,7 +34,7 @@ type WorkCenterInfo =
     WorkCenter : WorkCenter
     ShopFloorInfo : ShopFloorInfo
     StartHour : Hour
-    Duration: Hour
+    WorkDay   : Hour
 }
 ```
 
