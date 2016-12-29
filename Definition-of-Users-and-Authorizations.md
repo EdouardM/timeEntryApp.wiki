@@ -13,7 +13,7 @@ One User record carries the following information:
 * Name 
 * Access
 * Authorization Level
-So directly in F#:
+This is translated directly in F#:
 ```fsharp
 type Login = Login of string
 type UserName = UserName of string
