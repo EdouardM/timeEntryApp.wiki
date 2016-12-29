@@ -73,14 +73,43 @@ type RecordLevel =
 Actvities are focused linked to one type of Time : Machine or Labour time. 
 Most activities involve recording of both types of time so there are link between activities. 
 Some activities only allow recording of time of one type in this case they do not link to another activity.
-* Machine Time
-* Labour Time
 
+So we create a helper type: Time Type
+```fsharp 
+type TimeType =
+    | MachineTime
+    | LabourTime
+    | MachineOnly
+    | LabourOnly
 
+type ActivityLink = 
+    | Linked of Activity
+    | NotLinked
+```
+Finally, some activities will require the recording of additional information. For example, in the event of one machine breakdown. 
 
-One Activity carries the following information:
-* Code
-* Machine Time or Labour Time
-* Linked Activity for the other time type
-* Allow to record with nb people equal to 0
-    Require to record additional information (breakdown)
+So we have to define the additional information to be recorded: Machine, Cause, Solution and extra comments
+```fsharp
+type ExtraInfo = | WithInfo | WithoutInfo
+```
+
+In the end, one Activity carries the following information:
+* Site
+* Record Level
+* Identifying Code
+* TimeType
+* Linked Activity with the other time type
+* Require to record additional information (breakdown)
+```fsharp
+type ActivityCode = ActivityCode of string
+type Activity =
+{
+    Site            : Site
+    RecordLevel     : RecordLevel
+    Code            : ActivityCode
+    TimeType        : TimeType
+    LinkedActivity  : LinkedActivity
+    ExtraInfo       : ExtraInfo
+}
+```
+
