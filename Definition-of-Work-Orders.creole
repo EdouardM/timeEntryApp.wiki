@@ -2,7 +2,7 @@
 
 Productive time records are recorded against work order. Both types of time (Machine and Labour) are accepted by Work Orders.
 
-Work Orders are linked to one Work center and they happen for a specific item.
+Work Order are tracked by unique number. They are linked to one Work center and they happen for a specific item.
 ```fsharp
     type WorkOrder = WorkOrder of string
     type ItemCode  = ItemCode of string
