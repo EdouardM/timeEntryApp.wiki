@@ -1,0 +1,33 @@
+## Details of productive times: 
+
+Productive time records are recorded against work order. Both types of time (Machine and Labour) are accepted by Work Orders.
+
+Work Orders are linked to one Work center and they happen for a specific item.
+```fsharp
+    type WorkOrder = WorkOrder of string
+    type ItemCode  = ItemCode of string
+```
+Work Order have status: They can be opened or closed. When work orders are closed, it is not possible to record time anymore.
+````fsharp
+    type WorkOrderStatus =
+        | Open
+        | Closed
+```
+For reporting purposes we want to keep track of the total time recorded in every type of time. We define one unit to follow time recorded: 
+
+```fsharp
+    type TimeHr = TimeHr of float32
+```
+So we can implement the following record type for work orders:
+```fsharp
+    type WorkOrderEntry =
+        {
+            WorkOrder           : WorkOrder
+            WorkCenter          : WorkCenter              
+            ItemCode            : ItemCode
+            TotalMachineTimeHr  : TimeHr
+            TotalLabourTimeHr   : TimeHr
+            Status              : WorkOrderStatus
+        }
+```
+
