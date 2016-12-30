@@ -8,7 +8,7 @@ Work Order are tracked by unique number. They are linked to one Work center and 
     type ItemCode  = ItemCode of string
 ```
 Work Order have status: They can be opened or closed. When work orders are closed, it is not possible to record time anymore.
-````fsharp
+```fsharp
     type WorkOrderStatus =
         | Open
         | Closed
