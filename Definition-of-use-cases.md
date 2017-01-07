@@ -1,19 +1,21 @@
 Every use case is a function. Here we define here the type signature of every use case.
 
-* Creation of time record in for production lines
+0. Login to the application
 
-* Creation of time record in for individual people
+1. Creation of time record in for production lines
 
-* Modification of any time record
+2. Creation of time record in for individual people
 
-* Authorized user can validate time records
+3. Modification of any time record
 
-* Maintenance of static data
+4. Authorized user can validate time records
 
-* Administration of user access & roles
+5. Maintenance of static data
 
-* Export the time record to a csv file format to an interface to ERP
+6. Administration of user access & roles
 
-* Record objectives of time
+7. Export the time record to a csv file format to an interface to ERP
 
-10) Display visualization of the results, easy to print and show in the shop floor
+8. Record objectives of time
+
+9. Display visualization of the results, easy to print and show in the shop floor
